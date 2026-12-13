@@ -4,205 +4,205 @@
   "draw_cases": 3828,
   "result_routes": 188,
   "375": {
-    "initial_bytes": 166748,
+    "initial_bytes": 167587,
     "controls_below_44px": {},
-    "load_ms": 222,
+    "load_ms": 227,
     "cta": [
       343,
       56,
-      512
+      539
     ],
     "paints_ms": {
-      "first-paint": 200,
-      "first-contentful-paint": 200
+      "first-paint": 260,
+      "first-contentful-paint": 260
     }
   },
   "390": {
-    "initial_bytes": 166748,
+    "initial_bytes": 167587,
     "controls_below_44px": {},
-    "load_ms": 304,
+    "load_ms": 312,
     "cta": [
       358,
       56,
-      528
+      555
     ],
     "paints_ms": {
-      "first-paint": 144,
-      "first-contentful-paint": 144
+      "first-paint": 228,
+      "first-contentful-paint": 228
     }
   },
   "430": {
-    "initial_bytes": 166748,
+    "initial_bytes": 167587,
     "controls_below_44px": {},
-    "load_ms": 220,
+    "load_ms": 238,
     "cta": [
       398,
       56,
-      572
+      598
     ],
     "paints_ms": {
-      "first-paint": 176,
-      "first-contentful-paint": 176
+      "first-paint": 236,
+      "first-contentful-paint": 236
     }
   },
   "768": {
-    "initial_bytes": 166748,
+    "initial_bytes": 167587,
     "controls_below_44px": {},
-    "load_ms": 200,
+    "load_ms": 252,
     "cta": [
       590,
       56,
-      763
+      790
     ],
     "paints_ms": {
-      "first-paint": 144,
-      "first-contentful-paint": 144
+      "first-paint": 240,
+      "first-contentful-paint": 240
     }
   },
   "1440": {
-    "initial_bytes": 166748,
+    "initial_bytes": 167587,
     "controls_below_44px": {},
-    "load_ms": 180,
+    "load_ms": 186,
     "cta": [
       416,
       56,
-      472
+      484
     ],
     "paints_ms": {
-      "first-paint": 208,
-      "first-contentful-paint": 208
+      "first-paint": 240,
+      "first-contentful-paint": 240
     }
   },
-  "draw_ms": 2501,
+  "draw_ms": 2508,
   "animation": [
     [
-      21,
-      "kyoto",
+      12,
+      "shizuoka",
       true
     ],
     [
-      69,
+      61,
       "saitama",
       true
     ],
     [
-      113,
-      "mie",
+      110,
+      "nagasaki",
       true
     ],
     [
-      163,
-      "yamanashi",
-      true
-    ],
-    [
-      213,
-      "gifu",
-      true
-    ],
-    [
-      263,
-      "saitama",
-      true
-    ],
-    [
-      313,
-      "gunma",
-      true
-    ],
-    [
-      364,
+      161,
       "iwate",
       true
     ],
     [
-      413,
-      "okinawa",
+      211,
+      "akita",
       true
     ],
     [
-      463,
-      "nagano",
+      260,
+      "gifu",
       true
     ],
     [
-      513,
-      "saga",
-      true
-    ],
-    [
-      562,
-      "toyama",
-      true
-    ],
-    [
-      629,
-      "ehime",
-      true
-    ],
-    [
-      696,
+      310,
       "tochigi",
       true
     ],
     [
-      764,
-      "ehime",
+      361,
+      "yamanashi",
       true
     ],
     [
-      829,
-      "saitama",
+      411,
+      "tokushima",
       true
     ],
     [
-      896,
-      "fukushima",
+      460,
+      "akita",
       true
     ],
     [
-      962,
-      "toyama",
+      510,
+      "shimane",
       true
     ],
     [
-      1046,
-      "hiroshima",
-      true
-    ],
-    [
-      1130,
+      560,
       "aomori",
       true
     ],
     [
-      1229,
-      "hokkaido",
+      627,
+      "yamagata",
       true
     ],
     [
-      1329,
+      693,
+      "kagawa",
+      true
+    ],
+    [
+      760,
+      "ibaraki",
+      true
+    ],
+    [
+      828,
       "kagoshima",
       true
     ],
     [
-      1446,
-      "niigata",
+      893,
+      "mie",
       true
     ],
     [
-      1580,
-      "oita",
+      962,
+      "kagawa",
       true
     ],
     [
-      1746,
-      "chiba",
-      true
-    ],
-    [
-      1946,
+      1074,
       "gifu",
+      true
+    ],
+    [
+      1127,
+      "ehime",
+      true
+    ],
+    [
+      1227,
+      "wakayama",
+      true
+    ],
+    [
+      1327,
+      "kumamoto",
+      true
+    ],
+    [
+      1444,
+      "gunma",
+      true
+    ],
+    [
+      1577,
+      "toyama",
+      true
+    ],
+    [
+      1744,
+      "yamaguchi",
+      true
+    ],
+    [
+      1944,
+      "niigata",
       true
     ]
   ],

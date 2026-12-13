@@ -44,3 +44,6 @@ Codex が #credits と #credits/県ID を追加。ページ下部から一覧に
 
 ## 11　公開前の見出しと説明（基点 e36a4d3）
 2026-12-14（日本時間）。今回の新版について現URLへの本番切替の承認を受けた。復旧基点の旧 main は `8448b7d353cb576e4156c1d44accdcfb4a575508`。main は開発ブランチの祖先で、公開中のHTMLも旧 main と一致。Codex が index.html、labels.js、app.js、style.css、tests/browser.py を更新し、初期HTMLの日本語見出し・説明を4言語で再利用。履歴から戻ると非表示の見出しが残る問題を検出し、リストを破棄するように修正。Chromium の13シナリオ再合格。公開URLを模擬した WebKit と Chromium の検証にも合格。次は検証結果の記録、main への統合、既存の Pages 配信と実URLの確認。
+
+## 12　公開候補の検証記録（アプリ 107a0fc）
+Codex が tests/results.json と VALIDATION.md に修正後の測定を記録。統合時にマージコミットを残す。重大な障害時には他の変更を保持し、対象マージだけを `git revert -m 1 <マージSHA>` で取り消す。Pages 設定と公開URLは維持する。
