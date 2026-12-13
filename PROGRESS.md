@@ -41,3 +41,6 @@ Codex が #credits と #credits/県ID を追加。ページ下部から一覧に
 
 ## 10　写真更新の最終検証と配信（アプリ 1d47dd2）
 全13シナリオ合格。tests/results.json と VALIDATION.md の測定値を更新。出典一覧940件と全188結果、4枚の差し替え先、再読込と戻るを確認。本人限定プレビューの更新成功を確認し、配信対象63ファイルがローカルの開発版と一致。未解決の確認範囲は VALIDATION.md を参照。本番・main・Pages設定の変更はなし。再開時は開発ブランチの最新コミットを取得し、tests/README.md の手順で再検証する。
+
+## 11　公開前の見出しと説明（基点 e36a4d3）
+2026-12-14（日本時間）。今回の新版について現URLへの本番切替の承認を受けた。復旧基点の旧 main は `8448b7d353cb576e4156c1d44accdcfb4a575508`。main は開発ブランチの祖先で、公開中のHTMLも旧 main と一致。Codex が index.html、labels.js、app.js、style.css、tests/browser.py を更新し、初期HTMLの日本語見出し・説明を4言語で再利用。履歴から戻ると非表示の見出しが残る問題を検出し、リストを破棄するように修正。Chromium の13シナリオ再合格。公開URLを模擬した WebKit と Chromium の検証にも合格。次は検証結果の記録、main への統合、既存の Pages 配信と実URLの確認。

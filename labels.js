@@ -13,6 +13,12 @@ const labels = {
   favorites: ['お気に入り', 'Saved', '收藏', '즐겨찾기'],
   history: ['抽選履歴', 'History', '抽选历史', '추첨 기록'],
   title: ['次の旅、どこ行く？', 'Where to next?', '下一站，去哪儿？', '다음 여행은 어디로?'],
+  intro: [
+    '47都道府県からランダムに旅先を選べます。',
+    'Pick a random destination from Japan’s 47 prefectures.',
+    '从日本的47个都道府县中随机选择旅行目的地。',
+    '일본 47개 도도부현 중에서 여행지를 무작위로 뽑아 보세요.',
+  ],
   start: ['旅先を決める！', 'Pick my trip!', '决定目的地！', '여행지 뽑기!'],
   filters: ['抽選条件を変更', 'Edit filters', '更改抽选条件', '추첨 조건 변경'],
   count: ['抽選対象 {n}件', '{n} eligible', '候选 {n} 个', '후보 {n}곳'],

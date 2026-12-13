@@ -141,6 +141,8 @@ def viewports():
             metrics = {"initial_bytes": sum(n for _, n in network), "controls_below_44px": {}}
             assert not any(f.startswith("photos/") for f, _ in network), network
             metrics["load_ms"] = round(p.evaluate("performance.getEntriesByType('navigation')[0].duration"))
+            expect(p.locator("h1")).to_have_count(1)
+            expect(p.locator(".intro p")).to_have_text("47都道府県からランダムに旅先を選べます。")
             for selector in ("#start-button", ".prefecture.hokkaido", ".prefecture.okinawa"):
                 expect(p.locator(selector)).to_be_in_viewport(ratio=0.99)
             box = p.locator("#start-button").bounding_box()
@@ -155,6 +157,8 @@ def viewports():
                 p.select_option("#language-select", lang)
                 expect(p.locator("html")).to_have_attribute("lang", re.compile("^" + lang))
                 assert p.evaluate("localStorage.preferredLanguage") == lang
+                expect(p.locator("h1")).to_have_count(1)
+                expect(p.locator(".intro p")).to_have_text(p.evaluate("t('intro')"))
                 for state in ["home", "filters", "result", "visited", "favorites", "history"]:
                     if state == "filters":
                         click(p, "#filters")

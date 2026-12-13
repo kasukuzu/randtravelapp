@@ -278,7 +278,12 @@ nav a[aria-current='page']:after {
 .intro h1 {
   font-size: clamp(1.625rem, 2.45vw, 2.25rem);
   font-weight: 900;
-  margin: 0 auto 30px;
+  margin: 0 auto;
+}
+.intro p {
+  margin: 8px 0 24px;
+  font-size: var(--small);
+  color: var(--secondary);
 }
 .actions {
   display: grid;
@@ -904,6 +909,9 @@ progress::-webkit-progress-value {
   .intro h1 {
     font-size: clamp(1.45rem, 6.2vw, 1.85rem);
     margin: 0;
+  }
+  .intro p {
+    margin: 5px 0 0;
   }
   .intro img {
     display: none;

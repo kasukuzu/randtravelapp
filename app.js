@@ -3,7 +3,8 @@ const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
 const sheet = $('#sheet'),
   result = $('#result'),
-  controls = $('#controls');
+  controls = $('#controls'),
+  intro = $('#controls .intro');
 const navIcons = { home: 'compass', visited: 'map', favorites: 'heart', history: 'history' };
 const mobile = matchMedia('(max-width:899px)');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -137,14 +138,16 @@ function panel() {
     return;
   }
   const count = eligible().length;
+  intro.querySelector('h1').textContent = t('title');
+  intro.querySelector('p').textContent = t('intro');
   controls.innerHTML = `<div class="ticket">
- <div class="intro"><img alt="" src="fuji.svg"><h1>${t('title')}</h1></div>
  <div class="actions">
  <button id="start-button" class="primary" ${count ? '' : 'disabled'}>${icon('plane')}${t('start')}</button>
  <p role="alert" class="error">${errorFor(selected, unvisited)}</p>
  <button id="filters">${icon('filters')}${t('filters')} <strong>${t('count', count)}</strong></button>
  ${switcher('unvisited', unvisited)}
  </div></div>`;
+  controls.firstElementChild.prepend(intro);
   $('#filters').onclick = () => navigate('filters');
   $('#unvisited').onchange = (e) => {
     unvisited = e.target.checked;
@@ -364,6 +367,7 @@ function render() {
   const list = ['history', 'favorites'].includes(mode);
   $('#stage').hidden = list && !known(path);
   $('#collection').hidden = !list || known(path);
+  if (!list) $('#collection').replaceChildren();
   drawMap(known(path) ? path : null);
   if (!known(path)) {
     if (list) collection();
