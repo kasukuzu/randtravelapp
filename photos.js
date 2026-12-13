@@ -157,16 +157,16 @@ const photos = {
     }
   },
   "tokyo": {
-    "title": "Tokyo Tower Afterglow.JPG",
-    "author": "Kakidai",
-    "source": "https://commons.wikimedia.org/wiki/File:Tokyo_Tower_Afterglow.JPG",
-    "license": "CC BY-SA 3.0",
-    "url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "title": "Ogasawara minamijima.jpg",
+    "author": "ブルーノ・プラス",
+    "source": "https://commons.wikimedia.org/wiki/File:Ogasawara_minamijima.jpg",
+    "license": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/",
     "alt": {
-      "ja": "夕暮れの東京タワー",
-      "en": "Tokyo Tower at dusk",
-      "zh": "黄昏中的东京塔",
-      "ko": "해 질 무렵의 도쿄 타워"
+      "ja": "小笠原・南島の扇池",
+      "en": "Ogi Pond, Minamijima, Ogasawara Islands",
+      "zh": "小笠原群岛南岛的扇池",
+      "ko": "오가사와라 제도 미나미지마의 오기이케"
     }
   },
   "kanagawa": {
@@ -183,16 +183,16 @@ const photos = {
     }
   },
   "niigata": {
-    "title": "Find47 Niigata-A Gorge dyed with autumn colors. (Kiyotsu Gorge, Tsunan Town) -m.jpg",
-    "author": "Koichi_Hayakawa / FIND/47",
-    "source": "https://commons.wikimedia.org/wiki/File:Find47_Niigata-A_Gorge_dyed_with_autumn_colors._(Kiyotsu_Gorge,_Tsunan_Town)_-m.jpg",
-    "license": "CC BY 4.0",
-    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "title": "Kiyotsukyo, gaikan.jpg",
+    "author": "Saigen Jiro",
+    "source": "https://commons.wikimedia.org/wiki/File:Kiyotsukyo,_gaikan.jpg",
+    "license": "CC0 1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
     "alt": {
       "ja": "紅葉の清津峡",
-      "en": "Autumn colors in Kiyotsu Gorge",
+      "en": "Autumn at Kiyotsu Gorge",
       "zh": "清津峡的秋色",
-      "ko": "기요쓰 협곡의 단풍"
+      "ko": "단풍이 물든 기요쓰 협곡"
     }
   },
   "toyama": {
@@ -326,16 +326,16 @@ const photos = {
     }
   },
   "kyoto": {
-    "title": "Kiyomizu.jpg",
-    "author": "Jordy Meow",
-    "source": "https://commons.wikimedia.org/wiki/File:Kiyomizu.jpg",
-    "license": "CC BY-SA 3.0",
-    "url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "title": "2025年5月の天橋立.jpg",
+    "author": "Asakumo",
+    "source": "https://commons.wikimedia.org/wiki/File:2025%E5%B9%B45%E6%9C%88%E3%81%AE%E5%A4%A9%E6%A9%8B%E7%AB%8B.jpg",
+    "license": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/",
     "alt": {
-      "ja": "清水寺の舞台",
-      "en": "The wooden stage of Kiyomizu-dera",
-      "zh": "清水寺的清水舞台",
-      "ko": "기요미즈데라의 목조 무대"
+      "ja": "北から望む天橋立",
+      "en": "Amanohashidate from the north",
+      "zh": "从北侧眺望天桥立",
+      "ko": "북쪽에서 바라본 아마노하시다테"
     }
   },
   "osaka": {
@@ -508,16 +508,16 @@ const photos = {
     }
   },
   "fukuoka": {
-    "title": "Dazaifu Tenmangu 03.jpg",
-    "author": "STA3816",
-    "source": "https://commons.wikimedia.org/wiki/File:Dazaifu_Tenmangu_03.jpg",
+    "title": "野北海岸.jpg",
+    "author": "yk",
+    "source": "https://commons.wikimedia.org/wiki/File:%E9%87%8E%E5%8C%97%E6%B5%B7%E5%B2%B8.jpg",
     "license": "CC BY-SA 3.0",
     "url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "alt": {
-      "ja": "太宰府天満宮の楼門",
-      "en": "The gate of Dazaifu Tenmangū Shrine",
-      "zh": "太宰府天满宫的楼门",
-      "ko": "다자이후 덴만구의 누문"
+      "ja": "糸島の野北海岸",
+      "en": "Nogita Beach, Itoshima",
+      "zh": "糸岛的野北海岸",
+      "ko": "이토시마 노기타 해변"
     }
   },
   "saga": {
