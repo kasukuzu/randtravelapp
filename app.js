@@ -23,7 +23,6 @@ function visit(id) {
 }
 function setLanguage() {
   document.documentElement.lang = lang;
-  document.title = t('pageTitle');
   $('meta[name=description]').content = t('description');
   $('.brand span').textContent = t('heading');
   $('#creditsLink').innerHTML = icon('picture') + t('allCredits');

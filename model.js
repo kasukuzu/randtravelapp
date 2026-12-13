@@ -80,14 +80,14 @@ function eligible(set = selected, only = unvisited) {
   return ids.filter((id) => set.has(id) && (!only || !visited.has(id)));
 }
 // Reject the incomplete final block so each eligible index has equally many draws.
-function choose(pool, random = () => crypto.getRandomValues(new Uint32Array(1))[0]) {
+function choose(pool) {
   if (!pool.length) return null;
   const ceiling = 2 ** 32 - (2 ** 32 % pool.length);
-  let value;
+  const sample = new Uint32Array(1);
   do {
-    value = random();
-  } while (value >= ceiling);
-  return pool[value % pool.length];
+    crypto.getRandomValues(sample);
+  } while (sample[0] >= ceiling);
+  return pool[sample[0] % pool.length];
 }
 // Interior points of the main land masses in the SVG viewBox.
 const points = {
