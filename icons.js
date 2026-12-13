@@ -20,7 +20,7 @@ const paths = {
   again: 'M4 4v6h6M4 10a8 8 0 1 1 1 6',
   trash: 'M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7',
   medal: 'M19 9a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM7 14l-1 8 6-3 6 3-1-8',
-  photo: 'M2 4h20v16H2ZM2 17l6-6 5 5 3-3 6 6M17 9h.01',
+  picture: 'M2 4h20v16H2ZM2 17l6-6 5 5 3-3 6 6M17 9h.01',
 };
 function icon(id) {
   return (

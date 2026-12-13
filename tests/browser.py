@@ -130,6 +130,7 @@ def result(page, with_photo=True):
     expect(card).to_be_visible()
     if with_photo:
         page.wait_for_function("document.querySelector('#result img')?.naturalWidth > 0")
+        card.locator("img").evaluate("img => img.decode()")
     return card
 
 
@@ -386,7 +387,7 @@ def migration():
 def outbound():
     with session(DESKTOP, seed={"selectedPrefectures": '["kyoto"]'}) as (p, _):
         click(p, "#start-button")
-        links = result(p).locator("a[href]").evaluate_all(
+        links = result(p).locator("a[href^='https://']").evaluate_all(
             "links => links.map(a => [a.href,a.target,a.rel])")
         queries = [unquote(url) for url, *_ in links if urlsplit(url).hostname == "www.google.com"]
         assert len(queries) == 3 and all("京都府" in q for q in queries), queries
@@ -621,7 +622,56 @@ def scroll():
         expect(p.locator("[data-pref=okinawa]")).to_be_in_viewport()
 
 
-SCENARIOS = [tabs, scroll, fairness, destinations, all_cards, viewports, animation, filters, migration, outbound, keyboard, resilience]
+def credits():
+    for w,h in SCREENS:
+        with session((w,h)) as (p, network):
+            click(p, "#creditsLink")
+            expect(p).to_have_url(URL+"#credits")
+            expect(p.locator(".catalog article")).to_have_count(47)
+            for lang in LANGUAGES:
+                p.select_option("#language-select",lang)
+                expect(p.locator("html")).to_have_attribute("lang",lang)
+                assert not layout(p)
+                incorrect=p.evaluate("""() => ids.filter(id=>{
+                    const row=document.getElementById('credit-'+id)
+                    const photo=photos[id]
+                    return !(row && row.querySelector('h2').innerText===nameOf(byId[id]) &&
+                        row.textContent.includes(photo.author) && row.textContent.includes(photo.license) &&
+                        row.querySelector('img').alt===photo.alt[lang] &&
+                        row.querySelector('.original').getAttribute('href')===photo.source &&
+                        row.querySelector('.license').getAttribute('href')===photo.url)
+                })""")
+                assert not incorrect,incorrect
+                if lang=="ja" and w in (390,1440):
+                    shot(p,f"credits-{w}")
+                p.select_option("#findPhoto","niigata")
+                expect(p.locator("#credit-niigata")).to_be_in_viewport()
+                expect(p.locator("#credit-niigata")).to_contain_text("CC0 1.0")
+                p.select_option("#findPhoto","")
+            nav(p,"home")
+            expect(p.locator("#start-button")).to_be_visible()
+            if w not in [390,1440]:
+                continue
+            p.select_option("#language-select","ja")
+            for key in ["tokyo","niigata","kyoto","fukuoka"]:
+                p.goto(URL+"#home/"+key)
+                card=result(p)
+                expect(card.locator("img")).to_have_attribute("src",f"photos/{key}.webp")
+                p.evaluate("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
+                shot(p,f"replacement-{key}-{w}")
+                click(p,".credit summary")
+                click(p,".allCredits")
+                expect(p.locator("#credit-"+key)).to_be_in_viewport()
+                p.reload()
+                expect(p.locator("#credit-"+key)).to_be_in_viewport()
+                p.go_back()
+                result(p)
+                expect(p.locator(".winner."+key)).to_have_count(1)
+            assert stored(p,"rouletteHistory") in (None,[])
+    REPORT["credits_checked"]=47*len(SCREENS)*len(LANGUAGES)
+
+
+SCENARIOS = [credits, tabs, scroll, fairness, destinations, all_cards, viewports, animation, filters, migration, outbound, keyboard, resilience]
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)

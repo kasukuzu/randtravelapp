@@ -1156,3 +1156,107 @@ progress::-webkit-progress-value {
 .headline {
   background: linear-gradient(transparent 23%, #071a29ed);
 }
+
+#creditsLink {
+  width: fit-content;
+  margin: 10px auto;
+  font-size: var(--small);
+  color: var(--secondary);
+}
+#creditsLink .icon {
+  width: 17px;
+}
+#photoCredits {
+  padding: var(--l) 0 48px;
+}
+#photoCredits h1 {
+  font-size: clamp(1.32rem, 3vw, 1.8rem);
+}
+#photoCredits > p {
+  color: var(--secondary);
+  max-width: 72ch;
+  margin-top: 12px;
+  line-height: 1.8;
+}
+#photoCredits .jump {
+  display: flex;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  padding: 12px 0;
+  z-index: 1;
+}
+.jump select {
+  width: 100%;
+  padding-inline: 44px;
+  max-width: 420px;
+  border-radius: 12px;
+}
+.jump .icon {
+  position: absolute;
+  left: 12px;
+  pointer-events: none;
+  color: var(--deep);
+}
+.jump .down {
+  left: min(388px, 100% - 34px);
+}
+.catalog {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 16px;
+}
+.catalog article {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 38% minmax(0, 1fr);
+  gap: 10px 16px;
+  align-content: start;
+  padding: var(--m);
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  scroll-margin: 84px 0;
+  overflow-wrap: anywhere;
+}
+.catalog article:focus {
+  border-color: var(--teal);
+}
+.catalog .photo {
+  border-radius: 10px;
+  min-height: 98px;
+  max-height: 145px;
+}
+.catalog .photo span {
+  font-size: 0.75rem;
+  text-align: center;
+}
+.catalog article p {
+  font-size: var(--small);
+  color: var(--secondary);
+}
+.catalog h2 {
+  font-size: 1.05rem;
+}
+.catalog article a {
+  justify-content: start;
+  color: var(--deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: var(--small);
+}
+.catalog .original {
+  grid-column: 1/-1;
+  border-top: 1px solid var(--line);
+  padding-top: 6px;
+}
+@media (min-width: 900px) {
+  #stage {
+    min-height: calc(100svh - 146px);
+    padding-block: 20px 8px;
+  }
+  #canvas {
+    width: min(100%, max(480px, 100svh - 244px));
+  }
+}

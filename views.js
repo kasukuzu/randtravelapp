@@ -6,7 +6,7 @@ function escapeText(text) {
 }
 function photo(id) {
   const alt = (typeof photos !== 'undefined' && photos[id]?.alt?.[lang]) || nameOf(byId[id]);
-  return `<div class="photo"><span hidden>${icon('photo')}${t('missing')}</span><img src="photos/${id}.webp" alt="${escapeText(alt)}" loading="lazy" decoding="async"></div>`;
+  return `<div class="photo"><span hidden>${icon('picture')}${t('missing')}</span><img src="photos/${id}.webp" alt="${escapeText(alt)}" loading="lazy" decoding="async"></div>`;
 }
 document.addEventListener(
   'error',
@@ -25,7 +25,8 @@ function credits(id) {
   if (typeof photos === 'undefined') return '';
   const p = photos[id];
   return `<details class="credit"><summary>${t('credit')}${icon('down')}</summary>
- ${link(p.source, escapeText(p.title) + ' · ' + escapeText(p.author))} ${link(p.url, escapeText(p.license))} · ${t('webp')}</details>`;
+ ${link(p.source, escapeText(p.title) + ' · ' + escapeText(p.author))} ${link(p.url, escapeText(p.license))} · ${t('webp')}
+ <a class="allCredits" href="#credits/${id}">${icon('picture')}${t('allCredits')}</a></details>`;
 }
 function favorite(id, date) {
   synchronize();
@@ -210,4 +211,49 @@ function confirmDelete(index) {
     back();
   };
   sheet.showModal();
+}
+
+// Use the same metadata as the result card so updates apply to both views.
+function showCreditsPage(current) {
+  const page = $('#photoCredits');
+  page.innerHTML = `<h1 id="creditsTitle" tabindex="-1">${t('allCredits')}</h1>
+    <p>${t('creditNote')}</p>
+    <label class="jump">
+      ${icon('pin')}
+      <select id="findPhoto" aria-label="${t('photoIndex')}">
+        <option value="">${t('photoIndex')}</option>
+        ${prefectures.map((p) => `<option value="${p.id}">${nameOf(p)}</option>`).join('')}
+      </select>${icon('down')}
+    </label>
+    <div class="catalog">
+      ${prefectures
+        .map((pref) => {
+          const p = photos[pref.id];
+          return `<article id="credit-${pref.id}" tabindex="-1">
+          ${photo(pref.id)}
+          <div>
+           <h2>${nameOf(pref)}</h2>
+           <p aria-hidden="true">${escapeText(p.alt[lang])}</p>
+           <p>${escapeText(p.author)}</p>
+           ${link(p.url, escapeText(p.license), 'license')}
+          </div>
+          ${link(p.source, escapeText(p.title), 'original')}
+        </article>`;
+        })
+        .join('')}
+    </div>`;
+  const picker = $('#findPhoto');
+  function jump(id) {
+    const item = known(id) ? $('#credit-' + id) : $('#creditsTitle');
+    picker.value = known(id) ? id : '';
+    item.focus({ preventScroll: true });
+    if (known(id)) item.scrollIntoView({ block: 'center' });
+    else scrollTo(0, 0);
+  }
+  picker.onchange = () => {
+    const id = picker.value;
+    history.replaceState(null, '', id ? '#credits/' + id : '#credits');
+    jump(id);
+  };
+  jump(current);
 }

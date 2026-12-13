@@ -25,6 +25,7 @@ function setLanguage() {
   document.title = t('pageTitle');
   $('meta[name=description]').content = t('description');
   $('.brand span').textContent = t('heading');
+  $('#creditsLink').innerHTML = icon('picture') + t('allCredits');
   $('#language-select').value = lang;
   $('#language-select').setAttribute('aria-label', t('languageLabel'));
   $('#map-title').textContent = t('mapTitle');
@@ -252,7 +253,7 @@ function start() {
   const id = choose(pool);
   const job = (spin = { id });
   const begin = performance.now();
-  $('header').inert = $('#japan-map').inert = true;
+  $('header').inert = $('#japan-map').inert = $('#creditsLink').inert = true;
   $('#ticker').hidden = false;
   $('#okinawaLabel').disabled = true;
   $('#mapHint').textContent = t('spinning');
@@ -340,9 +341,9 @@ for (const popup of [result, sheet]) {
 function render() {
   synchronize();
   const [view, path] = location.hash.slice(1).split('/');
-  mode = Object.hasOwn(navIcons, view) ? view : 'home';
+  mode = view === 'credits' || Object.hasOwn(navIcons, view) ? view : 'home';
   spin = null;
-  $('header').inert = $('#japan-map').inert = false;
+  $('header').inert = $('#japan-map').inert = $('#creditsLink').inert = false;
   $('#ticker').hidden = true;
   document.body.append($('#notice'));
   $('#notice').textContent = '';
@@ -350,6 +351,16 @@ function render() {
   result.close();
   document.body.dataset.view = mode;
   $$('nav a').forEach((a) => a.setAttribute('aria-current', a.hash === '#' + mode ? 'page' : 'false'));
+  const inCredits = mode === 'credits';
+  document.title = inCredits ? t('allCredits') + ' | ' + t('heading') : t('pageTitle');
+  $('#creditsLink').hidden = inCredits || known(path);
+  $('#photoCredits').hidden = !inCredits;
+  if (inCredits) {
+    $('#stage').hidden = $('#collection').hidden = true;
+    showCreditsPage(path);
+    return;
+  }
+  $('#photoCredits').replaceChildren();
   const list = ['history', 'favorites'].includes(mode);
   $('#stage').hidden = list && !known(path);
   $('#collection').hidden = !list || known(path);
@@ -379,7 +390,7 @@ $('header').addEventListener('click', (e) => {
 window.addEventListener('storage', (e) => {
   if (e.key && !versions.has(e.key)) return;
   synchronize();
-  if (spin) return;
+  if (spin || mode === 'credits') return;
   if (result.open) {
     refreshResult?.();
     return;
