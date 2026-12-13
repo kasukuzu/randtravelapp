@@ -1,3 +1,4 @@
+// Persistent state and uniform sampling. DOM updates belong to app.js and views.js.
 const districts = Object.values(regions);
 const prefectures = districts.flatMap((region) => region.prefectures);
 const ids = prefectures.map((p) => p.id);

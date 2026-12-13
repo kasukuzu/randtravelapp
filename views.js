@@ -1,3 +1,4 @@
+// Results, visit log, saved trips and history. app.js owns routing and modal lifecycle.
 function escapeText(text) {
   const span = document.createElement('span');
   span.textContent = text;
@@ -45,7 +46,7 @@ function showResult(id) {
  <div class="cover">${photo(id)}
  <button id="close" aria-label="${t('close')}">${icon('close')}</button>
  <button id="favorite"></button>
- <div class="headline"><div class="landmark">${escapeText(photos[id].alt[lang])}</div><span>${t('next')}</span><h2 tabindex="-1" id="destination">${name} ${lang === 'en' ? '' : '<small lang="en">' + pref.name.en + '</small>'}</h2></div>
+ <div class="headline"><div class="landmark" aria-hidden="true">${escapeText(photos[id].alt[lang])}</div><span>${t('next')}</span><h2 tabindex="-1" id="destination">${name} ${lang === 'en' ? '' : '<small lang="en">' + pref.name.en + '</small>'}</h2></div>
  </div>
  <div class="story">
  <div class="tags">${tags.map((tag) => '<span>' + tag + '</span>').join('')}</div>

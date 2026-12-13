@@ -1,3 +1,4 @@
+// Entry point. Load data and view helpers first. Only render() changes the active route.
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
 const sheet = $('#sheet'),
@@ -316,6 +317,9 @@ function navigate(path, date) {
   render();
 }
 function back() {
+  // Closing synchronously prevents consecutive storage events from navigating back twice.
+  sheet.close();
+  result.close();
   if (history.state?.sheet) {
     origin = history.state.origin;
     history.back();
