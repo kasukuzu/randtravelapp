@@ -106,7 +106,7 @@ function collection() {
  ${!rows.length?`<div class="empty">${icon(navIcons[mode])}<p>${t(log?'noHistory':'empty')}</p><a href="#home" class="tour">${icon('compass')}${t('home')}</a></div>`:rows.map(({id,date},i)=>`
  <div class="entry"><button data-open="${id}" id="row${i}">${photo(id)}<span>${nameOf(byId[id])}<small>${dateText(date)}</small></span></button>
  <button data-star="${id}" aria-label="${t(saved.has(id)?'remove':'save')} · ${nameOf(byId[id])}" aria-pressed="${saved.has(id)}">${icon('heart')}</button>
- ${log?`<button data-delete="${i}" aria-label="${t('delete')} · ${nameOf(byId[id])}">${icon('trash')}</button>`:''}</div>`).join('')}`;
+ ${log?`<button id="delete${i}" data-delete="${i}" aria-label="${t('delete')} · ${nameOf(byId[id])}">${icon('trash')}</button>`:''}</div>`).join('')}`;
  $$('[data-open]').forEach((b,i)=>b.onclick=()=>navigate(b.dataset.open,rows[i].date));
  $$('[data-star]').forEach((b,i)=>b.onclick=()=>{
   favorite(b.dataset.star,rows[i].date);collection();
@@ -126,6 +126,7 @@ function confirmDelete(index) {
   if(all)trips.length=0;
   else if(trips[index]===target)trips.splice(index,1);
   storeTrips();history.replaceState(null,'','#history');render();
+  ($('#clearHistory')||$('.empty a'))?.focus();
  };
  sheet.showModal();
 }

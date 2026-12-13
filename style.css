@@ -197,3 +197,24 @@ progress::-webkit-progress-bar{background:#e5eeef}progress::-webkit-progress-val
 @media(prefers-reduced-motion:reduce){
  *,*:before,*:after{transition:none!important;animation:none!important}
 }
+#cancel{min-width:44px}
+#atlas{position:relative}
+#okinawaLabel{position:absolute;z-index:1;top:9%;left:1%;font-size:.8125rem;color:var(--deep);padding:0 8px;border-radius:16px}
+#okinawaLabel[aria-pressed=false]{color:var(--secondary);text-decoration:line-through}
+#okinawaLabel.selected{color:#993509;opacity:1;text-decoration:none}
+#okinawaLabel:disabled{cursor:default}
+#flight{z-index:0}
+#pin{z-index:2}
+#ticker{z-index:3}
+.source{display:flex;align-items:center;gap:4px;position:absolute;bottom:2px;right:14px;color:#406e72;font-size:.75rem}
+.source a{min-width:44px;font-weight:500}
+#result[open]{overflow:auto}
+#result[open] .photo span{padding-bottom:42px}
+#stage:has(#result[open]) #controls{display:none}
+@media(max-width:1180px){
+ .source{bottom:32px;right:8px}
+}
+@media(max-width:899px){
+ .source{bottom:28px;right:4px;font-size:.75rem}
+ #okinawaLabel{top:5%}
+}

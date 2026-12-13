@@ -15,3 +15,6 @@ Geolonia SVG地図は出典とGFDL本文を同梱。既存の文言・地図を�
 ## 3　主要機能（設計 b84de67）
 index.html, style.css, logo.svg, flight.svg, fuji.svg, icons.js, labels.js, model.js, app.js, views.js と写真・観光データを統合。初回から実データで結果確認できるようフェーズ4の画面も先行して実装。抽選はcrypto乱数から余りを棄却し先に確定、表示は別途rAFで減速。旧キーに新規 rouletteDates、favoriteTrips を併用。
 Chromium の静的配信模擬で390/1440の画面と抽選結果（京都府・青森県）を確認。Dの予備試験で抽選3,828ケース合格。Cの写真は47件のWebPとクレジットをPHOTOS.md、観光スポット141件の参照先をSIGHTS.mdに記録。次は追加画面の保存・操作・見え方を点検。全サイズの合否は未確定。
+
+## 4　追加画面と互換性（主要版 0f41f70）
+訪問地図・地方別進捗・全国バッジ、保存と日時付き履歴、旧データ、条件、写真と観光情報を接続済み。初版を開発ブランチだけにpushし、main 8448b7dを再確認。E担当 review が初版の使用感を独立検証中。Dからの指摘に対応し、app.js、index.html、model.js、style.css、views.jsを調整。キャンセル幅を最低44px、沖縄に操作ラベル、選択時の県名案内、履歴からの結果表示時のスクロールとフォーカスを改善。次はDの試験記録とEの指摘を反映し再検証。

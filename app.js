@@ -4,7 +4,7 @@ const sheet=$('#sheet'), result=$('#result'), controls=$('#controls');
 const navIcons={home:'compass',visited:'map',favorites:'heart',history:'history'};
 const mobile=matchMedia('(max-width:899px)');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-let mode, spin, draft, only, origin, toastTimer, lastId;
+let mode, spin, draft, only, origin, toastTimer;
 function notify(message) {
  const box=$('#notice');
  (document.querySelector('dialog[open]')||document.body).append(box);
@@ -39,6 +39,15 @@ const parts={};
 for(const p of prefectures){
  const g=parts[p.id]=$('.prefecture.'+p.id);
  g.setAttribute('role','button');
+ const showName=()=>{
+  if(!spin&&!result.open)$('#mapHint').textContent=nameOf(p)+' · '+t(mode==='visited'?(visited.has(p.id)?'visitedShort':'unvisitedShort'):(selected.has(p.id)?'included':'excluded'));
+ };
+ const hideName=()=>{
+  if(!spin&&!result.open)$('#mapHint').innerHTML=icon('touch')+t(mode==='visited'?'visitHint':'mapHint');
+ };
+ g.onfocus=showName;g.onblur=hideName;
+ g.onpointerenter=e=>{if(e.pointerType==='mouse')showName()};
+ g.onpointerleave=hideName;
  g.setAttribute('tabindex',p.id==='hokkaido'?'0':'-1');
  g.onkeydown=e=>{
   if(['Enter',' '].includes(e.key)){e.preventDefault();g.onclick();return}
@@ -60,9 +69,16 @@ for(const p of prefectures){
   notify(nameOf(p)+' · '+t(mode==='visited'?(active.has(p.id)?'visitedShort':'unvisitedShort'):(active.has(p.id)?'included':'excluded')));
  };
 }
+$('#okinawaLabel').onclick=()=>parts.okinawa.onclick();
 function drawMap(winner){
  const log=mode==='visited'&&!winner;
  const pool=log?visited:new Set(eligible());
+ const island=$('#okinawaLabel');
+ island.textContent=nameOf(byId.okinawa);
+ island.disabled=!!winner||!!spin;
+ island.setAttribute('aria-pressed',(log?visited:selected).has('okinawa'));
+ island.classList.toggle('selected',winner==='okinawa');
+ $('#japan-map').inert=!!winner||!!spin;
  for(const p of prefectures) {
   const g=parts[p.id];
   g.classList.toggle('active',pool.has(p.id));
@@ -157,7 +173,7 @@ function start(){
  const job=spin={id};
  const begin=performance.now();
  $('header').inert=$('#japan-map').inert=true;
- $('#ticker').hidden=false;
+ $('#ticker').hidden=false;$('#okinawaLabel').disabled=true;
  $('#mapHint').textContent=t('spinning');
  controls.innerHTML=`<div class="ticket drawing"><h1>${t('spinning')}</h1><button class="primary" id="skip">${t('skip')}</button></div>`;
  $('#skip').onclick=()=>finish(job);
@@ -196,12 +212,12 @@ function finish(job) {
  }
 }
 function navigate(path,date){
- origin=spin?"start-button":document.activeElement?.id;
- history.pushState({sheet:true,date},'','#'+mode+'/'+path);
+ origin=spin?'start-button':document.activeElement?.id;
+ history.pushState({sheet:true,date,origin},'','#'+mode+'/'+path);
  render();
 }
 function back(){
- if(history.state?.sheet)history.back();
+ if(history.state?.sheet){origin=history.state.origin;history.back()}
  else {history.replaceState(null,'','#'+mode);render()}
 }
 for(const popup of [result,sheet]){
@@ -222,11 +238,13 @@ function render(){
  $('#stage').hidden=list&&!known(path);
  $('#collection').hidden=!list||known(path);
  drawMap(known(path)?path:null);
- if(list)collection();else panel();
+ if(!known(path)){
+  if(list)collection();else panel();
+ } else $('#collection').replaceChildren();
  if(list&&path?.startsWith("delete-")&&mode==="history")return confirmDelete(path.slice(7));
  if(path==='filters'&&mode==='home')filters();
- else if(known(path))showResult(path);
- else if(origin){document.getElementById(origin)?.focus({preventScroll:true});origin=null}
+ else if(known(path)){scrollTo(0,0);showResult(path)}
+ else if(origin){document.getElementById(origin)?.focus();origin=null}
 }
 window.addEventListener('hashchange',render);
 window.addEventListener('keydown',e=>{
