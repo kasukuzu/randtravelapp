@@ -61,7 +61,7 @@ const translations = {
         resultHint: 'Choose your targets and start the roulette to reveal your next destination.',
         noSelection: 'Please select at least one prefecture.',
         noEligibleSelection: 'No unvisited selected prefectures are available. Unmark visited places or turn off unvisited-only mode.',
-        detailsButton: 'View sightseeing info',
+        detailsButton: 'Travel guide',
         hotelButton: 'Find hotels',
         gourmetButton: 'Search food',
         markVisitedButton: 'Mark as visited',
