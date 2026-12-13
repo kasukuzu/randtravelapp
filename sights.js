@@ -1,4 +1,4 @@
-// Each locale lists the same three destinations in order. See SIGHTS.md for sources.
+// Each locale lists the same three destinations in order.
 const sights = {
   hokkaido: {
     ja: { spots: ["知床半島", "富良野", "五稜郭タワー"], tags: ["自然", "花めぐり", "絶景"] },

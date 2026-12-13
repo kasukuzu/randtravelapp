@@ -83,7 +83,7 @@
 | `python3 -m http.server 8000` | カレントディレクトリをポート8000で配信 |
 | `python3 -m http.server 8080` | ポート8000が使えない場合にポート8080で配信 |
 
-アプリの起動にパッケージのインストール、ビルド、データベースの準備は不要です。自動テストの実行には [PythonとPlaywright](tests/README.md) を使用します。
+アプリの起動にパッケージのインストール、ビルド、データベースの準備は不要です。
 
 <p align="right">(<a href="#top">トップへ</a>)</p>
 
@@ -100,10 +100,6 @@ randtravelapp/
 ├── photos/                   # 47都道府県のWebP画像
 ├── views.js                  # 結果、訪問、お気に入り、履歴、削除確認、写真の出典一覧
 ├── app.js                    # ルート、言語、地図、条件、抽選の進行管理
-├── tests/                    # Playwrightの検証手順と自動テスト
-├── GFDL.txt                  # 地図のライセンス
-├── PHOTOS.md, SIGHTS.md      # 写真の出典・利用条件と観光スポットの参照先
-├── PROGRESS.md, REVIEW.md, VALIDATION.md  # 作業記録、評価、検証結果
 └── README.md                 # プロジェクト説明
 ```
 
@@ -178,10 +174,10 @@ python3 -m http.server 8000
 [公開サイト](https://kasukuzu.github.io/randtravelapp/) はGitHub Pagesで `main` ブランチのルートを配信しています。ビルドや環境変数の設定は不要です。
 
 - プレビューでは開発ブランチをローカルサーバーか別の配信元で確認します。公開サイトの保存データは別の配信元には引き継がれません。
-- 公開前に [テスト手順](tests/README.md) に沿って動作と差分を確認し、承認済みの変更を `main` にマージします。
+- 公開前にスマートフォンとPCの画面で抽選、絞り込み、4言語表示を試し、差分を確認して、承認済みの変更を `main` にマージします。
 - 配信後は公開URLで抽選、旧データの読み込み、写真、出典リンクを確認します。共有やコピーにはHTTPSを使用します。
 
-別の静的ホスティングを使う場合は `index.html` と同じ階層にCSS、JavaScript、SVG、`photos/`、`GFDL.txt`、`PHOTOS.md`、`SIGHTS.md` を配置し、相対パスを維持してください。
+別の静的ホスティングを使う場合は `index.html` と同じ階層にCSS、JavaScript、SVG、`photos/` を配置し、相対パスを維持してください。
 
 <p align="right">(<a href="#top">トップへ</a>)</p>
 
@@ -225,8 +221,7 @@ Web Share APIに対応していないブラウザでは、結果をクリップ�
 
 ## 参考資料
 
-- 旧版の[Geolonia SVG Map of Japan](https://github.com/geolonia/japanese-prefectures) は [Wikipedia 日本地図.svg](https://ja.wikipedia.org/wiki/ファイル:日本地図.svg) に基づきます。地図の輪郭を再利用し、配色・ラベル・操作を変更しています。地図データは [GNU Free Documentation License](GFDL.txt) で再配布します。編集可能なSVGは index.html にあります。
-- [写真の出典と許諾](PHOTOS.md) と [観光スポットの参照先](SIGHTS.md) を参照してください。写真の再配布時は各ライセンスと改変の表示を維持してください。
+- 旧版の[Geolonia SVG Map of Japan](https://github.com/geolonia/japanese-prefectures) は [Wikipedia 日本地図.svg](https://ja.wikipedia.org/wiki/ファイル:日本地図.svg) に基づきます。地図の輪郭を再利用し、配色・ラベル・操作を変更しています。地図データは [GNU Free Documentation License](https://www.gnu.org/licenses/fdl-1.3.html) で再配布します。編集可能なSVGとライセンス全文は [`index.html`](index.html) に含まれています。
+- [写真の出典・ライセンス](https://kasukuzu.github.io/randtravelapp/#credits) で各作品の利用条件を確認できます。写真の再配布時は各ライセンスと改変の表示を維持してください。
 - フォントは端末のNoto Sans JP等を使用します。外部フォントの取得は行いません。
-- [開発記録](PROGRESS.md)、[画面と操作の評価](REVIEW.md)、[検証結果](VALIDATION.md)
 - [全プロジェクトで重宝されるイケてるREADMEを作成しよう！](https://qiita.com/shun198/items/c983c713452c041ef787)

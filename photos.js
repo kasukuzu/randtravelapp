@@ -1,4 +1,4 @@
-// Photo credits, source links and localized alt text. See PHOTOS.md for reuse terms.
+// Photo credits, source links and localized alt text. See #credits for reuse terms.
 const photos = {
   "hokkaido": {
     "title": "Biei Blue-pond.jpg",
