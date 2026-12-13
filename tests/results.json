@@ -1,0 +1,222 @@
+{
+  "chromium": "156.0.8078.79",
+  "draw_cases": 3828,
+  "result_routes": 188,
+  "375": {
+    "initial_bytes": 161139,
+    "controls_below_44px": {},
+    "load_ms": 290,
+    "cta": [
+      343,
+      56,
+      512
+    ],
+    "paints_ms": {
+      "first-paint": 224,
+      "first-contentful-paint": 224
+    }
+  },
+  "390": {
+    "initial_bytes": 161139,
+    "controls_below_44px": {},
+    "load_ms": 251,
+    "cta": [
+      358,
+      56,
+      528
+    ],
+    "paints_ms": {
+      "first-paint": 216,
+      "first-contentful-paint": 216
+    }
+  },
+  "430": {
+    "initial_bytes": 161139,
+    "controls_below_44px": {},
+    "load_ms": 302,
+    "cta": [
+      398,
+      56,
+      572
+    ],
+    "paints_ms": {
+      "first-paint": 212,
+      "first-contentful-paint": 212
+    }
+  },
+  "768": {
+    "initial_bytes": 161139,
+    "controls_below_44px": {},
+    "load_ms": 195,
+    "cta": [
+      590,
+      56,
+      763
+    ],
+    "paints_ms": {
+      "first-paint": 156,
+      "first-contentful-paint": 156
+    }
+  },
+  "1440": {
+    "initial_bytes": 161139,
+    "controls_below_44px": {},
+    "load_ms": 259,
+    "cta": [
+      416,
+      56,
+      499
+    ],
+    "paints_ms": {
+      "first-paint": 260,
+      "first-contentful-paint": 260
+    }
+  },
+  "draw_ms": 2505,
+  "animation": [
+    [
+      21,
+      "toyama",
+      true
+    ],
+    [
+      62,
+      "osaka",
+      true
+    ],
+    [
+      118,
+      "ibaraki",
+      true
+    ],
+    [
+      162,
+      "shizuoka",
+      true
+    ],
+    [
+      212,
+      "saitama",
+      true
+    ],
+    [
+      262,
+      "fukuoka",
+      true
+    ],
+    [
+      312,
+      "aomori",
+      true
+    ],
+    [
+      362,
+      "iwate",
+      true
+    ],
+    [
+      412,
+      "kumamoto",
+      true
+    ],
+    [
+      462,
+      "shimane",
+      true
+    ],
+    [
+      512,
+      "ibaraki",
+      true
+    ],
+    [
+      562,
+      "wakayama",
+      true
+    ],
+    [
+      629,
+      "kyoto",
+      true
+    ],
+    [
+      695,
+      "fukushima",
+      true
+    ],
+    [
+      762,
+      "kanagawa",
+      true
+    ],
+    [
+      829,
+      "gunma",
+      true
+    ],
+    [
+      906,
+      "miyazaki",
+      true
+    ],
+    [
+      993,
+      "hokkaido",
+      true
+    ],
+    [
+      1045,
+      "fukuoka",
+      true
+    ],
+    [
+      1128,
+      "kanagawa",
+      true
+    ],
+    [
+      1229,
+      "kochi",
+      true
+    ],
+    [
+      1329,
+      "tokyo",
+      true
+    ],
+    [
+      1445,
+      "kumamoto",
+      true
+    ],
+    [
+      1579,
+      "ishikawa",
+      true
+    ],
+    [
+      1745,
+      "niigata",
+      true
+    ],
+    [
+      1945,
+      "kagoshima",
+      true
+    ]
+  ],
+  "tests": {
+    "tabs": "pass",
+    "scroll": "pass",
+    "fairness": "pass",
+    "destinations": "pass",
+    "all_cards": "pass",
+    "viewports": "pass",
+    "animation": "pass",
+    "filters": "pass",
+    "migration": "pass",
+    "outbound": "pass",
+    "keyboard": "pass",
+    "resilience": "pass"
+  }
+}

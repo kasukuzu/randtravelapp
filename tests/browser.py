@@ -565,7 +565,63 @@ def all_cards():
         REPORT["result_routes"] = scanned
 
 
-SCENARIOS = [fairness, destinations, all_cards, viewports, animation, filters, migration, outbound, keyboard, resilience]
+def tabs():
+    with session(seed={"selectedPrefectures": '["kyoto"]'}) as (first, _):
+        other = first.context.new_page()
+        errors = []
+        other.on("pageerror", lambda error: errors.append(str(error)))
+        other.on("console", lambda msg: errors.append(msg.text) if msg.type == "error" else None)
+        other.set_default_timeout(3500)
+        other.goto(URL)
+        click(first, "#start-button")
+        result(first)
+        click(first, "#visit")
+        click(first, "#favorite")
+        nav(other, "favorites")
+        expect(other.locator("[data-open]")).to_have_count(1)
+        click(other, "[data-star]")
+        expect(first.locator("#favorite")).to_have_attribute("aria-pressed", "false")
+        nav(other, "history")
+        click(other, "[data-delete]")
+        expect(other.locator("#confirm")).to_be_visible()
+        click(first, "#again")
+        result(first)
+        expect(other.locator("#confirm")).not_to_be_visible()
+        expect(other.locator("[data-open]")).to_have_count(2)
+        expect(other).to_have_url(URL + "#history")
+        assert stored(first, "rouletteHistory") == ["kyoto", "kyoto"]
+        nav(other, "visited")
+        expect(other.locator(".prefecture.kyoto")).to_have_attribute("aria-pressed", "true")
+        assert not errors, errors
+
+
+def scroll():
+    with session(seed={"rouletteHistory": json.dumps(["kyoto", "tokyo"] * 15)}) as (p, _):
+        nav(p, "history")
+        p.locator("#row20").evaluate("el => el.scrollIntoView({block:'center'})")
+        assert p.evaluate("scrollY > innerHeight")
+        click(p, "#row20")
+        result(p)
+        assert p.evaluate("scrollY === 0")
+        click(p, "#close")
+        expect(p.locator("#row20")).to_be_focused()
+        expect(p.locator("#row20")).to_be_in_viewport(ratio=0.9)
+        nav(p, "home")
+        expect(p.locator("#start-button")).to_be_in_viewport()
+    with session(DESKTOP) as (p, _):
+        nav(p, "visited")
+        for summary in p.locator(".visitPanel summary").all():
+            summary.click()
+        p.locator("[data-pref=okinawa]").evaluate("el => el.scrollIntoView({block:'center'})")
+        offset = p.locator(".visitPanel").evaluate("el => el.scrollTop")
+        assert offset > 0
+        click(p, "[data-pref=okinawa]")
+        assert stored(p, "visitedPrefectures") == ["okinawa"]
+        assert p.locator(".visitPanel").evaluate("el => el.scrollTop") >= offset - 2
+        expect(p.locator("[data-pref=okinawa]")).to_be_in_viewport()
+
+
+SCENARIOS = [tabs, scroll, fairness, destinations, all_cards, viewports, animation, filters, migration, outbound, keyboard, resilience]
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
