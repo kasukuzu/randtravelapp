@@ -1,0 +1,224 @@
+{
+  "chromium": "156.0.8078.79",
+  "credits_checked": 940,
+  "draw_cases": 3828,
+  "result_routes": 188,
+  "375": {
+    "initial_bytes": 167587,
+    "controls_below_44px": {},
+    "load_ms": 227,
+    "cta": [
+      343,
+      56,
+      539
+    ],
+    "paints_ms": {
+      "first-paint": 260,
+      "first-contentful-paint": 260
+    }
+  },
+  "390": {
+    "initial_bytes": 167587,
+    "controls_below_44px": {},
+    "load_ms": 312,
+    "cta": [
+      358,
+      56,
+      555
+    ],
+    "paints_ms": {
+      "first-paint": 228,
+      "first-contentful-paint": 228
+    }
+  },
+  "430": {
+    "initial_bytes": 167587,
+    "controls_below_44px": {},
+    "load_ms": 238,
+    "cta": [
+      398,
+      56,
+      598
+    ],
+    "paints_ms": {
+      "first-paint": 236,
+      "first-contentful-paint": 236
+    }
+  },
+  "768": {
+    "initial_bytes": 167587,
+    "controls_below_44px": {},
+    "load_ms": 252,
+    "cta": [
+      590,
+      56,
+      790
+    ],
+    "paints_ms": {
+      "first-paint": 240,
+      "first-contentful-paint": 240
+    }
+  },
+  "1440": {
+    "initial_bytes": 167587,
+    "controls_below_44px": {},
+    "load_ms": 186,
+    "cta": [
+      416,
+      56,
+      484
+    ],
+    "paints_ms": {
+      "first-paint": 240,
+      "first-contentful-paint": 240
+    }
+  },
+  "draw_ms": 2508,
+  "animation": [
+    [
+      12,
+      "shizuoka",
+      true
+    ],
+    [
+      61,
+      "saitama",
+      true
+    ],
+    [
+      110,
+      "nagasaki",
+      true
+    ],
+    [
+      161,
+      "iwate",
+      true
+    ],
+    [
+      211,
+      "akita",
+      true
+    ],
+    [
+      260,
+      "gifu",
+      true
+    ],
+    [
+      310,
+      "tochigi",
+      true
+    ],
+    [
+      361,
+      "yamanashi",
+      true
+    ],
+    [
+      411,
+      "tokushima",
+      true
+    ],
+    [
+      460,
+      "akita",
+      true
+    ],
+    [
+      510,
+      "shimane",
+      true
+    ],
+    [
+      560,
+      "aomori",
+      true
+    ],
+    [
+      627,
+      "yamagata",
+      true
+    ],
+    [
+      693,
+      "kagawa",
+      true
+    ],
+    [
+      760,
+      "ibaraki",
+      true
+    ],
+    [
+      828,
+      "kagoshima",
+      true
+    ],
+    [
+      893,
+      "mie",
+      true
+    ],
+    [
+      962,
+      "kagawa",
+      true
+    ],
+    [
+      1074,
+      "gifu",
+      true
+    ],
+    [
+      1127,
+      "ehime",
+      true
+    ],
+    [
+      1227,
+      "wakayama",
+      true
+    ],
+    [
+      1327,
+      "kumamoto",
+      true
+    ],
+    [
+      1444,
+      "gunma",
+      true
+    ],
+    [
+      1577,
+      "toyama",
+      true
+    ],
+    [
+      1744,
+      "yamaguchi",
+      true
+    ],
+    [
+      1944,
+      "niigata",
+      true
+    ]
+  ],
+  "tests": {
+    "credits": "pass",
+    "tabs": "pass",
+    "scroll": "pass",
+    "fairness": "pass",
+    "destinations": "pass",
+    "all_cards": "pass",
+    "viewports": "pass",
+    "animation": "pass",
+    "filters": "pass",
+    "migration": "pass",
+    "outbound": "pass",
+    "keyboard": "pass",
+    "resilience": "pass"
+  }
+}

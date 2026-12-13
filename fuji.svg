@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 150">
+<circle cx="256" cy="61" r="42" fill="#ff9853"/>
+<path fill="#bcece0" d="M10 129q54-18 81-40t39-14q30 8 64 34l43 5 38-26q40-46 59-22t82 61Z"/>
+<path fill="#49b8ae" d="M55 132q88-35 129-97l12-1 11 2 7-1q45 63 124 94Z"/>
+<path fill="#178e88" d="M201 36l13-1q45 63 124 94l-119 4 19-5-54 1 45-7-21-6 13-7-14-4Z"/>
+<path fill="white" d="M159 67l25-32 12-1 11 2 7-1 27 31-22-10 3 16-17-19-6 13-3-10-23 25 8-21Z"/>
+<path fill="#08736f" d="M7 131q57-12 77-27t42-2l36 23 71 5q46-8 65-25t46-7l70 31Z"/>
+<g fill="#11565b"><path d="M303 122V78h7v42m35 0V78h7v44m-59-31v-5h68v5m-63-14h59v5h-59m-9-10q38 6 77 0l-4 6h-69Z"/><path d="M324 77h7v12h-7z"/></g>
+<path fill="#83d7cd" d="M0 130q208-17 420 0l-142 5 58 3-176 4 65-7Z"/>
+<g fill="none" stroke="#368c8b" stroke-width="2" stroke-linecap="round"><path d="M98 38q6-2 9 4 2-6 9-7m4 17q4-2 7 2 2-5 7-6m156-19q4-2 7 2 2-5 7-6"/></g>
+<path fill="#ecfaf8" d="M235 43h82a4 4 0 0 1 0 8h-82a4 4 0 1 1 0-8Zm-96 18H68a3 3 0 0 1 0-6h71a3 3 0 1 1 0 6Z"/>
+</svg>
