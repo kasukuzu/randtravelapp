@@ -11,3 +11,7 @@ preferredLanguage は言語文字列、selectedPrefectures / visitedPrefectures 
 A/B担当 Codex がUI、制御・保存と統合を担当。独立サブエージェント photos（C 写真と許諾）、sights（C 観光・翻訳）、qa（D ブラウザ自動検証）を起動。Eの実機評価は統合後。モデル個別切替なし。
 スマホは上から見出し・地図・開始・条件・固定ナビ、PCは地図と操作の見開き。フィルタは確定時反映、地図タップは即時。ハッシュで4ビューと結果、条件を管理。結果の再表示は抽選とは分ける。旧ID配列と並行して日時を保存し、旧履歴に架空の日時を付けない。端末側で抽選を先に確定し、演出は独立。photos.js, sights.js は県IDを共通キーにする。
 Geolonia SVG地図は出典とGFDL本文を同梱。既存の文言・地図を抽出し再利用。テストは統合後に行う。
+
+## 3　主要機能（設計 b84de67）
+index.html, style.css, logo.svg, flight.svg, fuji.svg, icons.js, labels.js, model.js, app.js, views.js と写真・観光データを統合。初回から実データで結果確認できるようフェーズ4の画面も先行して実装。抽選はcrypto乱数から余りを棄却し先に確定、表示は別途rAFで減速。旧キーに新規 rouletteDates、favoriteTrips を併用。
+Chromium の静的配信模擬で390/1440の画面と抽選結果（京都府・青森県）を確認。Dの予備試験で抽選3,828ケース合格。Cの写真は47件のWebPとクレジットをPHOTOS.md、観光スポット141件の参照先をSIGHTS.mdに記録。次は追加画面の保存・操作・見え方を点検。全サイズの合否は未確定。
